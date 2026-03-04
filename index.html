@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verbose Carnival 🎉</title>
+    <style>
+      :root {
+        --bg1: #090b1a;
+        --bg2: #1a103f;
+        --accent: #6ef3ff;
+        --accent2: #ff7de9;
+        --text: #f5f7ff;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 20% 20%, #3b2a89 0%, transparent 35%),
+          radial-gradient(circle at 80% 10%, #8c2d95 0%, transparent 25%),
+          radial-gradient(circle at 50% 80%, #0f6d7f 0%, transparent 40%),
+          linear-gradient(160deg, var(--bg1), var(--bg2));
+        overflow-x: hidden;
+      }
+
+      .sparkle {
+        position: fixed;
+        width: 10px;
+        aspect-ratio: 1;
+        background: radial-gradient(circle, #fff, #ffffff00 70%);
+        opacity: 0.6;
+        border-radius: 50%;
+        animation: drift linear infinite;
+        pointer-events: none;
+      }
+
+      @keyframes drift {
+        from { transform: translateY(110vh) scale(0.3); }
+        to { transform: translateY(-20vh) scale(1.2); }
+      }
+
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 2rem 1.2rem 4rem;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0.5rem 0 0;
+        font-size: clamp(2rem, 8vw, 4.5rem);
+        text-shadow: 0 0 30px #65d9ff99;
+      }
+
+      .subtitle {
+        margin: 0.6rem auto 2rem;
+        font-size: clamp(1rem, 2.5vw, 1.35rem);
+        opacity: 0.9;
+      }
+
+      .hero-card {
+        background: #ffffff10;
+        border: 1px solid #ffffff33;
+        backdrop-filter: blur(9px);
+        border-radius: 24px;
+        box-shadow: 0 15px 35px #0000004d;
+        padding: 1rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        inset: -30%;
+        background: conic-gradient(from 0deg, transparent, #6ef3ff33, transparent, #ff7de933, transparent);
+        animation: spin 7s linear infinite;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .hero-inner {
+        position: relative;
+        background: #0b0a2099;
+        border-radius: 18px;
+        padding: 1rem;
+      }
+
+      .hero-img {
+        width: 100%;
+        border-radius: 14px;
+        display: block;
+        max-height: 62vh;
+        object-fit: cover;
+      }
+
+      .actions {
+        margin-top: 1.4rem;
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 0.8rem 1.2rem;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #0b0620;
+        cursor: pointer;
+        background: linear-gradient(120deg, var(--accent), var(--accent2));
+        box-shadow: 0 8px 22px #00000059;
+      }
+
+      .counter {
+        margin-top: 1rem;
+        font-size: 1.1rem;
+      }
+
+      footer {
+        margin-top: 2rem;
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Verbose Carnival 🎡</h1>
+      <p class="subtitle">A tiny fun website with glowy vibes, sparkles, and your Gemini image.</p>
+
+      <section class="hero-card" aria-label="Fun image card">
+        <div class="hero-inner">
+          <img class="hero-img" src="Gemini_Generated_Image_mhhnqdmhhnqdmhhn (1).png" alt="Colorful Gemini generated artwork" />
+          <div class="actions">
+            <button id="confettiBtn" type="button">Launch sparkle burst ✨</button>
+            <button id="hypeBtn" type="button">Hype me up 🚀</button>
+          </div>
+          <p class="counter" id="counter">Sparkle bursts: 0</p>
+        </div>
+      </section>
+
+      <footer>Made in <strong>verbose-carnival</strong> for maximum fun.</footer>
+    </main>
+
+    <script>
+      const counterEl = document.getElementById("counter");
+      const confettiBtn = document.getElementById("confettiBtn");
+      const hypeBtn = document.getElementById("hypeBtn");
+      let bursts = 0;
+
+      function makeSparkle(x = Math.random() * window.innerWidth, y = Math.random() * window.innerHeight) {
+        const s = document.createElement("span");
+        s.className = "sparkle";
+        const size = 6 + Math.random() * 10;
+        s.style.width = `${size}px`;
+        s.style.left = `${x}px`;
+        s.style.top = `${y}px`;
+        s.style.animationDuration = `${3 + Math.random() * 6}s`;
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 9000);
+      }
+
+      function burstSparkles() {
+        for (let i = 0; i < 55; i++) {
+          setTimeout(() => makeSparkle(), i * 18);
+        }
+        bursts += 1;
+        counterEl.textContent = `Sparkle bursts: ${bursts}`;
+      }
+
+      const hype = [
+        "You are absolutely radiant today! 🌈",
+        "Creative mode: MAXIMUM. Keep going! 🔥",
+        "This vibe is immaculate. 10/10. 💫",
+        "Your ideas deserve a drumroll 🥁",
+        "Go make something wonderfully weird! 🦄"
+      ];
+
+      confettiBtn.addEventListener("click", burstSparkles);
+      hypeBtn.addEventListener("click", () => {
+        const message = hype[Math.floor(Math.random() * hype.length)];
+        window.alert(message);
+      });
+
+      for (let i = 0; i < 20; i++) {
+        makeSparkle(Math.random() * window.innerWidth, Math.random() * window.innerHeight);
+      }
+    </script>
+  </body>
+</html>
